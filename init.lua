@@ -12,8 +12,6 @@ require('core.global_cmds')
 
 require('plugins')
 
-require('rails_test.commands')
-
 require('core.ui.statuscolumn').show()
 
 require('lsp.new')
