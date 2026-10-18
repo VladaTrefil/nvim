@@ -10,8 +10,6 @@ require('core.options')
 
 require('core.global_cmds')
 
-vim.cmd.source(vim.fn.stdpath('config') .. '/legacy/script.vim')
-
 require('plugins')
 
 require('rails_test.commands')
