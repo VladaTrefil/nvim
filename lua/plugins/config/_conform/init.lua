@@ -14,6 +14,13 @@ local utils = require('core.utils')
 local rubocop = require('plugins.config._conform.rubocop')
 local stylua = require('plugins.config._conform.stylua')
 local formatters = {
+	prettier = {
+		prepend_args = {
+			'--config-precedence',
+			'file-override',
+			'--single-quote',
+		},
+	},
 	stylelint = {
 		prepend_args = function(_, ctx)
 			return require('plugins.config.stylelint').args(ctx.filename)

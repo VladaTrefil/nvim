@@ -67,6 +67,19 @@ package.loaded['conform.util'] = {
 }
 require('plugins.config._conform')
 
+local prettier = conform_options.formatters.prettier
+check(prettier ~= nil, 'Conform must define shared Prettier defaults')
+if prettier then
+	check(
+		vim.deep_equal(prettier.prepend_args, {
+			'--config-precedence',
+			'file-override',
+			'--single-quote',
+		}),
+		'Prettier must default to single quotes while allowing project config to override them'
+	)
+end
+
 local svg_buf = vim.api.nvim_create_buf(true, false)
 vim.api.nvim_set_current_buf(svg_buf)
 vim.bo[svg_buf].filetype = 'svg'
