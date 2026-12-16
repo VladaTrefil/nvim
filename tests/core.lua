@@ -18,6 +18,33 @@ local compact_xml = '<root><child>text</child></root>'
 vim.fn.writefile({ compact_xml }, xml_path)
 
 require('core.autocmds')
+
+for _, case in ipairs({
+	{ extension = 'jsx', filetype = 'javascriptreact' },
+	{ extension = 'tsx', filetype = 'typescriptreact' },
+}) do
+	local path = scratch .. '/component.' .. case.extension
+	for _, existing in ipairs({ false, true }) do
+		if existing then
+			vim.fn.writefile({ 'export default () => <div />' }, path)
+		end
+		vim.cmd.edit({ args = { path }, bang = true })
+		check(
+			vim.bo.filetype == case.filetype,
+			('%s must use %s for %s files; got %s'):format(
+				case.extension,
+				case.filetype,
+				existing and 'existing' or 'new',
+				vim.bo.filetype
+			)
+		)
+		vim.cmd.bwipeout({ bang = true })
+	end
+end
+
+assert(#failures == 0, table.concat(failures, '\n'))
+print('PASS: new and existing React files retain their native filetypes')
+
 vim.cmd.edit(vim.fn.fnameescape(xml_path))
 
 check(

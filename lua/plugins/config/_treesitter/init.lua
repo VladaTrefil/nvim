@@ -4,12 +4,13 @@ if not ok then
 	return
 end
 
-local FILETYPES = {
+local PARSERS = {
 	'c',
 	'lua',
 	'luap',
 	'javascript',
 	'typescript',
+	'tsx',
 	'rust',
 	'ruby',
 	'python',
@@ -29,7 +30,7 @@ local FILETYPES = {
 	'gitignore',
 }
 
-require('nvim-treesitter').install(FILETYPES)
+require('nvim-treesitter').install(PARSERS)
 
 local INDENT_DISABLED = {
 	slim = true,
@@ -37,7 +38,7 @@ local INDENT_DISABLED = {
 }
 
 vim.api.nvim_create_autocmd('FileType', {
-	pattern = FILETYPES,
+	pattern = vim.list_extend(vim.deepcopy(PARSERS), { 'javascriptreact', 'typescriptreact' }),
 	callback = function(args)
 		pcall(vim.treesitter.start)
 		vim.wo.foldmethod = 'expr'

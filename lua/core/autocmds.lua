@@ -11,13 +11,6 @@ autocmd('BufWinEnter', {
 	end,
 })
 
-autocmd({ 'BufNewFile', 'BufRead' }, {
-	pattern = '*.tsx,*.jsx',
-	callback = function()
-		opt.filetype = 'typescript.typescriptreact'
-	end,
-})
-
 local refresh_group = vim.api.nvim_create_augroup('core_refresh', { clear = true })
 autocmd({ 'FocusGained', 'BufEnter' }, {
 	desc = 'Refresh buffer',
