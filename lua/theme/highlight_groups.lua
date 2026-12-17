@@ -29,6 +29,7 @@ local config = {
 	AquaBold = { fg = colors.bright_aqua, bold = true },
 	Orange = { fg = colors.bright_orange },
 	OrangeBold = { fg = colors.bright_orange, bold = true },
+	MutedOrange = { fg = colors.orange },
 
 	RedSign = { fg = colors.bright_red, bold = true },
 	GreenSign = { fg = colors.bright_green, bold = true },

@@ -1,6 +1,8 @@
-local colors = require('theme.colors')
-
 local config = {
+	['@spell.javascript'] = { link = 'String' },
+	['@tag.attribute.javascript'] = { link = 'MutedOrange' },
+	['@tag.javascript'] = { link = 'Type' },
+
 	javaScriptBraces = { link = 'Fg1' },
 	javaScriptFunction = { link = 'Aqua' },
 	javaScriptIdentifier = { link = 'Red' },
